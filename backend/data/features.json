@@ -11,7 +11,7 @@
       "demo_user2"
     ],
     "createdAt": "2025-09-13T19:58:22.262Z",
-    "updatedAt": "2025-09-13T19:58:22.263Z"
+    "updatedAt": "2025-09-13T20:20:55.413Z"
   },
   {
     "id": 2,
@@ -25,6 +25,17 @@
       "demo_user3"
     ],
     "createdAt": "2025-09-13T19:58:22.263Z",
-    "updatedAt": "2025-09-13T19:58:22.263Z"
+    "updatedAt": "2025-09-13T20:20:56.572Z"
+  },
+  {
+    "id": 3,
+    "title": "Feature 3",
+    "description": "This is new Feature",
+    "authorId": "1757794817737",
+    "authorUsername": "sushilkarki356@gmail.com",
+    "votes": 0,
+    "voters": [],
+    "createdAt": "2025-09-13T20:20:38.490Z",
+    "updatedAt": "2025-09-13T20:20:57.916Z"
   }
 ]

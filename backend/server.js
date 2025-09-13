@@ -329,6 +329,11 @@ app.post('/api/features/:id/vote', authenticateToken, async (req, res) => {
     }
 
     const feature = features[featureIndex];
+
+    // ✅ Prevent self-upvote
+    if (feature.ownerId === userId) {
+      return res.status(403).json({ error: "You cannot upvote your own feature" });
+    }
     
     // Check if user has already voted
     const hasVoted = feature.voters.includes(userId);
