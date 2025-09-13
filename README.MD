@@ -1,3 +1,289 @@
+# Feature Voting System - Backend API
+
+A Node.js Express backend for a feature voting system where users can post feature requests and upvote others' features.
+
+## Features
+
+- 🔐 **User Authentication** (JWT-based)
+- 📝 **Feature Management** (Create, Read, Update votes)
+- 👍 **Voting System** (Upvote/Remove vote)
+- 💾 **JSON File Database** (Local storage)
+- 🛡️ **Input Validation & Error Handling**
+- 🔒 **Protected Routes**
+
+## Quick Start
+
+### Installation
+
+```bash
+# Clone the repository
+git clone <your-repo-url>
+cd feature-voting-backend
+
+# Install dependencies
+npm install
+
+# Copy environment variables
+cp .env.example .env
+
+# Start the server
+npm run dev
+```
+
+### Environment Variables
+
+Create a `.env` file with:
+
+```env
+PORT=3000
+JWT_SECRET=your-super-secret-jwt-key-change-in-production
+```
+
+## API Documentation
+
+### Base URL
+```
+http://localhost:3000/api
+```
+
+### Authentication Endpoints
+
+#### Register User
+```http
+POST /api/auth/register
+Content-Type: application/json
+
+{
+  "username": "john_doe",
+  "email": "john@example.com",
+  "password": "password123"
+}
+```
+
+**Response:**
+```json
+{
+  "message": "User registered successfully",
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "user": {
+    "id": "1234567890",
+    "username": "john_doe",
+    "email": "john@example.com"
+  }
+}
+```
+
+#### Login User
+```http
+POST /api/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "password123"
+}
+```
+
+**Response:**
+```json
+{
+  "message": "Login successful",
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "user": {
+    "id": "1234567890",
+    "username": "john_doe",
+    "email": "john@example.com"
+  }
+}
+```
+
+#### Verify Token
+```http
+GET /api/auth/verify
+Authorization: Bearer <your-jwt-token>
+```
+
+### Feature Endpoints
+
+#### Get All Features
+```http
+GET /api/features
+```
+
+**Response:**
+```json
+{
+  "message": "Features retrieved successfully",
+  "features": [
+    {
+      "id": 1,
+      "title": "Dark Mode Support",
+      "description": "Add dark theme option",
+      "authorId": "1234567890",
+      "authorUsername": "john_doe",
+      "votes": 5,
+      "voters": ["user1", "user2"],
+      "createdAt": "2024-01-15T10:30:00.000Z",
+      "updatedAt": "2024-01-15T10:30:00.000Z"
+    }
+  ]
+}
+```
+
+#### Create Feature (Protected)
+```http
+POST /api/features
+Authorization: Bearer <your-jwt-token>
+Content-Type: application/json
+
+{
+  "title": "Mobile App Support",
+  "description": "Create native mobile applications"
+}
+```
+
+#### Vote on Feature (Protected)
+```http
+POST /api/features/:id/vote
+Authorization: Bearer <your-jwt-token>
+```
+
+**Response:**
+```json
+{
+  "message": "Vote added successfully",
+  "feature": {
+    "id": 1,
+    "title": "Dark Mode Support",
+    "votes": 6,
+    "hasVoted": true
+  },
+  "hasVoted": true
+}
+```
+
+#### Get Single Feature
+```http
+GET /api/features/:id
+```
+
+### Health Check
+
+```http
+GET /api/health
+```
+
+## Database Structure
+
+The system uses JSON files for data storage:
+
+### `data/users.json`
+```json
+[
+  {
+    "id": "1234567890",
+    "username": "john_doe",
+    "email": "john@example.com",
+    "password": "$2a$10$hashed_password",
+    "createdAt": "2024-01-15T10:30:00.000Z"
+  }
+]
+```
+
+### `data/features.json`
+```json
+[
+  {
+    "id": 1,
+    "title": "Dark Mode Support",
+    "description": "Add dark theme option",
+    "authorId": "1234567890",
+    "authorUsername": "john_doe",
+    "votes": 5,
+    "voters": ["user1", "user2"],
+    "createdAt": "2024-01-15T10:30:00.000Z",
+    "updatedAt": "2024-01-15T10:30:00.000Z"
+  }
+]
+```
+
+## Error Responses
+
+All endpoints return consistent error responses:
+
+```json
+{
+  "error": "Description of the error"
+}
+```
+
+Common HTTP status codes:
+- `400` - Bad Request (validation errors)
+- `401` - Unauthorized (missing/invalid token)
+- `403` - Forbidden (token expired)
+- `404` - Not Found
+- `500` - Internal Server Error
+
+## Security Features
+
+- 🔒 **Password Hashing** with bcryptjs
+- 🎫 **JWT Authentication** with expiration
+- 🛡️ **Input Validation** on all endpoints
+- 🚫 **Duplicate Prevention** (features, users)
+- ✅ **Protected Routes** for sensitive operations
+
+## Testing the API
+
+### Using cURL
+
+```bash
+# Register a user
+curl -X POST http://localhost:3000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"username":"testuser","email":"test@example.com","password":"password123"}'
+
+# Login
+curl -X POST http://localhost:3000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"test@example.com","password":"password123"}'
+
+# Get features
+curl http://localhost:3000/api/features
+
+# Create feature (replace TOKEN with actual JWT)
+curl -X POST http://localhost:3000/api/features \
+  -H "Authorization: Bearer TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"title":"New Feature","description":"Feature description"}'
+
+# Vote on feature
+curl -X POST http://localhost:3000/api/features/1/vote \
+  -H "Authorization: Bearer TOKEN"
+```
+
+## Scripts
+
+- `npm start` - Start production server
+- `npm run dev` - Start development server with nodemon
+
+## Future Enhancements
+
+- [ ] Database migration to PostgreSQL/MongoDB
+- [ ] Rate limiting
+- [ ] Feature categories/tags
+- [ ] User roles and permissions
+- [ ] Feature comments system
+- [ ] Email notifications
+- [ ] API documentation with Swagger
+
+## License
+
+MIT License
+
+
+
+
+
 # Feature Voting System - Frontend
 
 A modern React frontend built with Vite for the Feature Voting System.

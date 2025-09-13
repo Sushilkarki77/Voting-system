@@ -14,6 +14,7 @@ const Dashboard = () => {
 
   useEffect(() => {
     fetchFeatures()
+    // console.log(user);
   }, [])
 
   const fetchFeatures = async () => {
@@ -124,11 +125,13 @@ const Dashboard = () => {
             features.map((feature) => (
               <div key={feature.id} className="feature-card">
                 <div className="vote-section">
-                  <button
+                  <button disabled={String(user.userId) === String(feature.authorId)}
+                  
                     className={`vote-btn ${hasUserVoted(feature) ? 'voted' : ''}`}
                     onClick={() => handleVote(feature.id)}
                     title={hasUserVoted(feature) ? 'Remove vote' : 'Upvote'}
                   >
+                    
                     ↑
                   </button>
                   <span className="vote-count">{feature.votes}</span>

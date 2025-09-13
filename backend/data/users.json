@@ -5,5 +5,12 @@
     "email": "Football@55",
     "password": "$2a$10$tOU6sEyoGE7taRRHjjUMrOKoKl6XFZC2MEoavv1QxGpoEju9VEsTG",
     "createdAt": "2025-09-13T20:20:17.737Z"
+  },
+  {
+    "id": "1757796921667",
+    "username": "sushil@gmail.com",
+    "email": "sushil@gmail.com",
+    "password": "$2a$10$l3jBWKCvIFUFvJJTZZFZcuiKrhqpqtM8ZZhK4XgX3BUJZI8SNs5/.",
+    "createdAt": "2025-09-13T20:55:21.667Z"
   }
 ]
