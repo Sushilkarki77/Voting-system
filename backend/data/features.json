@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "title": "Dark Mode Support",
+    "description": "Add a dark theme option for better user experience in low light",
+    "authorId": "system",
+    "authorUsername": "system",
+    "votes": 5,
+    "voters": [
+      "demo_user1",
+      "demo_user2"
+    ],
+    "createdAt": "2025-09-13T19:58:22.262Z",
+    "updatedAt": "2025-09-13T19:58:22.263Z"
+  },
+  {
+    "id": 2,
+    "title": "Mobile App",
+    "description": "Create a native mobile application for iOS and Android",
+    "authorId": "system",
+    "authorUsername": "system",
+    "votes": 8,
+    "voters": [
+      "demo_user1",
+      "demo_user3"
+    ],
+    "createdAt": "2025-09-13T19:58:22.263Z",
+    "updatedAt": "2025-09-13T19:58:22.263Z"
+  }
+]
